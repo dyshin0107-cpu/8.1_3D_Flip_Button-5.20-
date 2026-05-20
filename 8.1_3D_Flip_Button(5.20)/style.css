@@ -1,0 +1,80 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+}
+
+body{
+    background-color: gray;
+}
+
+.container{
+    position:absolute;
+    left: 20%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    perspective: 1000px;
+}
+
+.container2 {
+    position: absolute;
+    left: 60%; /* 화면 오른쪽에 배치 */
+    top: 50%;
+    transform: translate(-50%, -50%);
+    perspective: 1000px;
+}
+
+.front {
+    font-family: "Lato", sans-serif;
+    font-size: 30px;
+    color: #f8f7f7;
+}
+
+.back {
+    font-family: "Lato", sans-serif;
+    font-size: 30px;
+    color: #f9f8f8;
+}
+
+.flip-btn{
+    width: 100px;
+    height: 200px;
+    color: white;
+    text-align: center;
+    line-height: 100px;
+    transform-style: preserve-3d;
+    transition: .5s;
+    cursor: pointer;
+}
+
+.flip-btn:hover{
+    transform: rotateX(-90deg);
+}
+
+.front{
+    height: 100%;
+    background-color: gray;
+    transform: translateZ(96px);
+    border: 3px solid #fdfcfc;
+}
+
+.back{
+    height: 100%;
+    background-color: #060606;
+    transform: rotateX(90deg) translateZ(300px);
+    border: 3px solid #f8f6f6;
+}
+
+.container2 .flip-btn {
+    width: 200px;         /* 가로를 200px로 넓게 */
+    height: 100px;        /* 세로를 100px로 슬림하게 */
+    line-height: 100px;   /* 글자가 수직 정중앙에 오도록 height와 똑같이 맞춤 */
+}
+
+.container2 .front {
+    transform: translateZ(50px); /* 세로 높이(100px)의 딱 절반만큼만 앞으로 */
+}
+
+.container2 .back {
+    transform: rotateX(90deg) translateZ(150px); /* 세로 높이(100px)의 딱 절반만큼만 위로 */
+}
